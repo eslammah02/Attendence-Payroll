@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Demo safety: allow all read/write to support custom username/password login system
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+

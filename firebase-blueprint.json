@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "employee": {
+      "title": "Employee",
+      "description": "Represents an Alkan Tanzania staff member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "pin": { "type": "string" },
+        "status": { "type": "string", "enum": ["In", "Out"] },
+        "avatar": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "contract": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "size": { "type": "number" },
+            "type": { "type": "string" },
+            "uploadedAt": { "type": "string" },
+            "dataUrl": { "type": "string" },
+            "terms": {
+              "type": "object",
+              "properties": {
+                "baseSalary": { "type": "number" },
+                "hourlyRate": { "type": "number" },
+                "overtimeRate": { "type": "number" },
+                "weeklyTargetHours": { "type": "number" },
+                "signedDate": { "type": "string" }
+              }
+            }
+          }
+        },
+        "annualLeaveAllowance": { "type": "number" },
+        "sickLeaveAllowance": { "type": "number" }
+      },
+      "required": ["id", "name", "email", "role", "pin", "status", "joinedDate"]
+    },
+    "attendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Clock-in/out and leave tracking records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "clockInTime": { "type": "string" },
+        "clockOutTime": { "type": "string" },
+        "clockInLocation": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "label": { "type": "string" },
+            "accuracy": { "type": "number" }
+          }
+        },
+        "clockOutLocation": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "label": { "type": "string" },
+            "accuracy": { "type": "number" }
+          }
+        },
+        "clockInPhoto": { "type": "string" },
+        "clockOutPhoto": { "type": "string" },
+        "notes": { "type": "string" },
+        "isLeave": { "type": "boolean" },
+        "leaveType": { "type": "string", "enum": ["Annual", "Sick"] },
+        "leaveStatus": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] }
+      },
+      "required": ["id", "employeeId", "employeeName", "clockInTime", "clockInLocation"]
+    },
+    "quarterlyPerformance": {
+      "title": "QuarterlyPerformance",
+      "description": "Reviews and ratings given to employees",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "year": { "type": "number" },
+        "quarter": { "type": "number" },
+        "punctuality": { "type": "number" },
+        "productivity": { "type": "number" },
+        "compliance": { "type": "number" },
+        "comments": { "type": "string" },
+        "sharedAt": { "type": "string" }
+      },
+      "required": ["id", "employeeId", "employeeName", "year", "quarter", "punctuality", "productivity", "compliance", "comments", "sharedAt"]
+    },
+    "userAccount": {
+      "title": "UserAccount",
+      "description": "Credentials and authorization details for staff & admin",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "employee"] },
+        "employeeId": { "type": "string" },
+        "name": { "type": "string" },
+        "googleEmail": { "type": "string" }
+      },
+      "required": ["username", "passwordHash", "role", "name"]
+    }
+  },
+  "firestore": {
+    "/employees/{employeeId}": {
+      "schema": "employee",
+      "description": "Staff roster information"
+    },
+    "/records/{recordId}": {
+      "schema": "attendanceRecord",
+      "description": "List of attendance logs, clock movements, and leave queries"
+    },
+    "/performances/{performanceId}": {
+      "schema": "quarterlyPerformance",
+      "description": "Quarter performance star reviews published by system admins"
+    },
+    "/accounts/{accountId}": {
+      "schema": "userAccount",
+      "description": "Credentials and authorization mapping profiles"
+    }
+  }
+}

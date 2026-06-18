@@ -1,0 +1,11 @@
+{
+  "name": "Remix: Attendance and Payroll Tracker",
+  "description": "Alkan Tanzania Attendance and Payroll Tracker: A high-fidelity attendance, clock-in/out, and payroll management tool with geolocation tracking, contract uploads, and spreadsheet report exports.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
